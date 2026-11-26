@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>A replacement idea for the vet stealth: holographic decoy - FS Archive</title> <style>
+:root{--bg:#f8f9fa;--card:#fff;--text:#222;--muted:#6a737c;--border:#e1e4e8;--accent:#d35400;--link:#0366d6;--quote:#f6f8fa;--input-bg:#fff}
+[data-theme="dark"]{--bg:#1e1e1e;--card:#2d2d2d;--text:#e4e4e4;--muted:#a0a0a0;--border:#444;--accent:#e67e22;--link:#6cb6ff;--quote:#333;--input-bg:#3a3a3a}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;margin:0;padding:0;line-height:1.5}
+.container{max-width:1000px;margin:0 auto;padding:20px}
+.theme-toggle{position:fixed;top:15px;right:15px;background:var(--card);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:2px;cursor:pointer;font-family:monospace;font-size:.9rem;z-index:100;box-shadow:2px 2px 0 var(--border);user-select:none;transition:all .2s}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent);box-shadow:2px 2px 0 var(--accent)}
+.theme-toggle:active{box-shadow:0 0 0 var(--accent);transform:translate(2px,2px)}
+.breadcrumbs{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.breadcrumbs a{color:var(--muted);text-decoration:none}
+.breadcrumbs a:hover{color:var(--accent)}
+h1{color:var(--text);margin-top:0}
+h2{color:var(--text);margin-top:40px;margin-bottom:10px;border-bottom:1px solid var(--border);padding-bottom:5px}
+h1 .accent,h2 .accent{color:var(--accent)}
+h1 .meta-text{font-size:1rem;color:var(--muted);font-weight:normal}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+.topic-list,.post-list,.sub-card{background:var(--card);border:1px solid var(--border);border-radius:4px}
+.topic-list{border-collapse:collapse;width:100%}
+.topic-list th{background:var(--quote);text-align:left;padding:12px;border-bottom:2px solid var(--border);color:var(--muted)}
+.topic-list td{padding:12px;border-bottom:1px solid var(--border)}
+.meta{color:var(--muted);font-size:.85rem}
+.cooked blockquote{border-left:4px solid var(--border);background:var(--quote);padding:10px 15px;margin:15px 0;border-radius:0 4px 4px 0}
+.cooked pre{background:#24292e;color:#f6f8fa;padding:15px;border-radius:4px;overflow-x:auto}
+[data-theme="dark"] .cooked pre{background:#111;color:#e6e6e6}
+.cooked .lightbox-wrapper{display:block;max-width:100%;margin:15px 0}
+.cooked .lightbox-wrapper .meta,.cooked .lightbox-wrapper .informations,.cooked .lightbox-wrapper .filename,.cooked .lightbox-wrapper svg{display:none !important}
+.cooked .lightbox-wrapper a{display:inline-block;line-height:0;background:transparent !important;border:none !important;padding:0 !important;text-decoration:none}
+.cooked .lightbox-wrapper img{margin:0;max-width:100%;height:auto;border-radius:4px}
+.cooked aside.quote .title{color:var(--muted);font-size:.9rem;font-weight:bold;margin-bottom:5px}
+.cooked aside.quote .title a{color:var(--muted);text-decoration:none}
+.cooked aside.quote .title a:hover{color:var(--accent)}
+.cooked aside.quote .quote-controls,.cooked aside.quote .title svg{display:none}
+.post{padding:20px;border-bottom:1px solid var(--border);display:flex;gap:15px}
+.post:last-child{border-bottom:none}
+.avatar{width:45px;height:45px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.2rem;flex-shrink:0;text-transform:uppercase}
+.avatar-large{width:80px;height:80px;font-size:2.5rem;margin-bottom:15px}
+.pagination{margin-top:20px;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px}
+.pagination a,.pagination span.ellipsis{display:inline-block;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:4px;text-decoration:none;color:var(--text);min-width:20px}
+.pagination a.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pagination a.disabled{color:var(--muted);pointer-events:none;opacity:.5}
+.pagination .jump-box{margin-left:15px;font-size:.9rem;color:var(--muted);display:flex;align-items:center;gap:5px}
+.pagination input{padding:6px;width:60px;border-radius:4px;border:1px solid var(--border);background:var(--input-bg);color:var(--text)}
+.pagination button{padding:6px 12px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.sub-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px;margin-top:5px;margin-bottom:20px}
+.sub-card{padding:15px;text-decoration:none;color:var(--text);transition:border-color .2s;display:block}
+.sub-card:hover{border-color:var(--accent)}
+</style> <script>
+(function(){var s=localStorage.getItem('fs-theme')||'light';document.documentElement.setAttribute('data-theme',s)})();
+</script> </head><body><div class="theme-toggle" onclick="toggleTheme()" id="theme-switch" title="Toggle Theme"></div> <script>
+(function(){var c=document.documentElement.getAttribute('data-theme');var e=document.getElementById('theme-switch');e.innerHTML=c==='dark'?'[ ○ Light | ● Dark ]':'[ ● Light | ○ Dark ]'})();
+function toggleTheme(){var c=document.documentElement.getAttribute('data-theme');var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('fs-theme',n);var e=document.getElementById('theme-switch');e.innerHTML=n==='dark'?'[ ○ Light | ● Dark ]':'[ ● Light | ○ Dark ]'}
+function jumpPage(max){var p=parseInt(document.getElementById('jump-input').value);if(p>=1&&p<=max){window.location.href=(p===1)?'index.html':'page_'+p+'.html'}}
+</script> <div class="container" style="max-width:850px"><div class="breadcrumbs"><a href="../../index.html">Archive Home</a> &raquo; Warhammer 40,000: Darktide &raquo; <a href="index.html">Gameplay Feedback</a></div><h1><span class="accent">A replacement idea for the vet stealth: holographic decoy</span></h1><div class="meta">2 Posts &bull; 46 Views</div><div class="post-list"><div class="post"><div class="avatar"><a href="../../users/djinn_1/" style="color:#fff;text-decoration:none;">d</a></div><div class="post-body"><div class="meta" style="margin-bottom:10px"><strong><a href="../../users/djinn_1/">djinn_1</a></strong> &bull; 2026-11-07 07:15:16 </div><div class="cooked"><p>so i STILL standby the fact that vet stealth is just bad and even if it was made good, it would be the same problems the longer aura caused on zealot all over again but WORSE frankly and i feel theres a much cooler and more interesting ability replacement idea for it after giving it some time to think.</p><p>at first i thought to just make it basically the scums rampage but let it trigger on ranged hits too and that instead of damage, it would buff attack speed, reload speed, and swap speed as well as have nodes to boost toughness dmg mit and move speed and stuff while also having maybe an innate toughness regen %/second at base but than i did come to realize that is kinda just boring and that instead, what if we leaned into tech a high level gaurdsmen might be given since they also get to use stuff like plasma guns and bolters being a holographic decoy.</p><p>it would function basically like a grenade where you toss out the holographic decoy disc and than it would last for a similar duration to ogryn taunt with maybe like 2 to 3 taunt waves just like ogryn BUT its sub nodes would be what make it notably different as at base, it would give JUST YOU maybe just 2% toughness per stack but it would stack up to 8 times with the stacks being gained based on how many enemies are distacted and in the attacking enemy slots around the decoy so ranged enemies dont give you stacks.</p><p>its first subnode which can always be taken and isnt locked out like the executioners stance aura highlight would grant the same buff to your allies in coherency simply helping boost team survivability further with its the second and third nodes that make it interesting being that you have the choice to have the taunt pulses affect EITHER ranged enemies like shotgunners, gunners, snipers, reapers, and general ranged enemies while having maybe even double the taunt range against specifically only ranged enemies OR you can have the taunt draw the aggro of elites like ragers, maulers, crushers, and bulwarks basically bein the choice of " do you want less melee armor to have to dodge OR do you want enemy ranged to be shut down for good?" with the cooldown of course would be HELLA long and its more of a “we hit a dense pack, time to make some space” type ability kinda like the chorus of the faithful from zealot and paritally you could even say just a ‘oh crap’ button but i feel it leans into the resourceful and well equipped veteran who hasnt just earned their stripes but has earned the gear they are allowed to carry into battle and uses it to overcome being techincally just a ‘regular guy’ in a world of demons and monsters ripping through the fabric of reality to kill you.</p></div></div></div><div class="post"><div class="avatar"><a href="../../users/djinn_1/" style="color:#fff;text-decoration:none;">d</a></div><div class="post-body"><div class="meta" style="margin-bottom:10px"><strong><a href="../../users/djinn_1/">djinn_1</a></strong> &bull; 2026-11-07 07:22:23 </div><div class="cooked"><p>i just realized an addition to help balance it even further being that sure, the enemies we fight ARE brain dead and in many cases, probably LITERALLY actually so maybe for all melee eneimes that arent pox walkers, they have a 50% chance per attack to realize that the hologram is fake EXCEPT crushers and bulwarks which would likely have a 25% chance to realize it while ranged enemies will only shoot one volley of ammunition into the target when taunted so its not infinite BUT it certaintly still is good and given that hte vet has smokes, i feel it only eating one volley from a gunner feels fair while maybe shotgunners and snipers have maybe a 75% chance to realize that its a hologram per shot so its not gonna eat THAT many shots from them either.</p></div></div></div></div></div></body></html>
